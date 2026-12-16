@@ -1,0 +1,11 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],k=document.body.dataset.p;
+$$('[data-l]').forEach(a=>a.classList.toggle('on',a.dataset.l===k));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>60),{passive:true});
+$('#op').onclick=()=>$('#menu').classList.add('open');$('#cl').onclick=()=>$('#menu').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#menu').classList.remove('open')});
+addEventListener('mousemove',e=>{const m=$('#me');if(m&&innerWidth>820)m.style.translate=((e.clientX/innerWidth-.5)*-14)+'px '+((e.clientY/innerHeight-.5)*-8)+'px'});
+$$('.sv').forEach(e=>e.onclick=ev=>{if(ev.target.closest('a'))return;const o=e.classList.contains('o');$$('.sv').forEach(x=>x.classList.remove('o'));if(!o)e.classList.add('o')});
+$$('#tg button').forEach(b=>b.onclick=()=>{$$('#tg button').forEach(x=>x.classList.toggle('on',x===b));$('#pr-p').hidden=b.dataset.t!=='p';$('#pr-m').hidden=b.dataset.t!=='m'});
+$$('#fq button').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=d.classList.toggle('o');b.setAttribute('aria-expanded',o);b.lastChild.textContent=o?'−':'+'});
